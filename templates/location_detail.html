@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ place.name }} - GMU</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+        }
+
+        header {
+            background: #123b68;
+            color: white;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #123b68;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            margin-right: 8px;
+            padding: 12px 17px;
+            background: #123b68;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back {
+            background: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/gmu-logo.png') }}"
+         class="logo"
+         alt="GMU Logo">
+
+    <div>
+        <h2>GM University</h2>
+        <p>Location Details</p>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <h2>{{ place.name }}</h2>
+
+    <p><b>Category:</b> {{ place.category or 'Not available' }}</p>
+
+    <p><b>Building:</b> {{ place.building or 'Not available' }}</p>
+
+    <p><b>Floor:</b> {{ place.floor or 'Not available' }}</p>
+
+    <p><b>Description:</b></p>
+
+    <p>{{ place.description or 'No description available.' }}</p>
+
+
+    {% if google_maps_url %}
+
+        <a href="{{ google_maps_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button">
+            Open Google Maps
+        </a>
+
+    {% else %}
+
+        <p>Google Maps location has not been added by the admin.</p>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('locations') }}" class="button back">
+        Back to Locations
+    </a>
+
+</div>
+
+</body>
+</html>
