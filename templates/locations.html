@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMU Campus Locations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+        }
+
+        header {
+            background: #123b68;
+            color: white;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #123b68;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .place {
+            background: white;
+            padding: 18px;
+            border-radius: 9px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .place h3 {
+            color: #123b68;
+        }
+
+        .view {
+            display: inline-block;
+            background: #123b68;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        .message {
+            text-align: center;
+            color: #666;
+        }
+
+        @media(max-width: 450px) {
+            .search {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/gmu-logo.png') }}"
+         class="logo"
+         alt="GMU Logo">
+
+    <div>
+        <h2>GM University</h2>
+        <p>Campus Location Finder</p>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <h2>Find Your Campus Location</h2>
+
+    <form method="GET"
+          action="{{ url_for('locations') }}"
+          class="search">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search department, office, building...">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    {% if places %}
+
+        {% for place in places %}
+
+            <div class="place">
+
+                <h3>{{ place.name }}</h3>
+
+                <p><b>Category:</b> {{ place.category or 'Not available' }}</p>
+
+                <p><b>Building:</b> {{ place.building or 'Not available' }}</p>
+
+                <p><b>Floor:</b> {{ place.floor or 'Not available' }}</p>
+
+                <a href="{{ url_for('location_detail', place_id=place.id) }}"
+                   class="view">
+                    Select Location
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="message">No locations found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
