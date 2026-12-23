@@ -96,7 +96,7 @@ def login_required(function):
 
 @app.route("/")
 def home():
-    return redirect(url_for("locations"))
+    return redirect(url_for("login"))
 
 
 # ---------------- ADMIN LOGIN ----------------
