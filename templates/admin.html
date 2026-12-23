@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMU Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+            color: #222;
+        }
+
+        header {
+            background: #123b68;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #d9534f;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button, .edit {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            background: #123b68;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        .qr {
+            width: 220px;
+            max-width: 100%;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .qr-section {
+            text-align: center;
+        }
+
+        .place {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .message {
+            color: #187b39;
+            font-weight: bold;
+        }
+
+        @media print {
+            header, .form-section, .places-section, .print-button {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/gmu-logo.png') }}"
+             class="logo"
+             alt="GMU Logo">
+
+        <div>
+            <h2>GM University</h2>
+            <p>Admin Dashboard</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card qr-section">
+        <h2>Common Student QR Code</h2>
+
+        <p>Students can scan this one QR code to view all campus locations.</p>
+
+        <img src="{{ url_for('common_qr') }}"
+             class="qr"
+             alt="GMU Common QR Code">
+
+        <button class="print-button" onclick="window.print()">
+            Print QR Code
+        </button>
+    </div>
+
+
+    <div class="card form-section">
+
+        <h2>Add New Location</h2>
+
+        <form method="POST" action="{{ url_for('add_place') }}">
+
+            <label>Location Name</label>
+            <input type="text" name="name"
+                   placeholder="Example: Computer Science Department"
+                   required>
+
+            <label>Category</label>
+            <input type="text" name="category"
+                   placeholder="Department / Office / Canteen">
+
+            <label>Building</label>
+            <input type="text" name="building"
+                   placeholder="Building name">
+
+            <label>Floor</label>
+            <input type="text" name="floor"
+                   placeholder="Ground Floor / First Floor">
+
+            <label>Latitude</label>
+            <input type="text" name="latitude"
+                   placeholder="Example: 14.4644">
+
+            <label>Longitude</label>
+            <input type="text" name="longitude"
+                   placeholder="Example: 75.9218">
+
+            <label>Description</label>
+            <textarea name="description"
+                      rows="3"
+                      placeholder="Enter location details"></textarea>
+
+            <button type="submit">Add Location</button>
+
+        </form>
+    </div>
+
+
+    <div class="card places-section">
+
+        <h2>Manage Campus Locations</h2>
+
+        {% if places %}
+
+            {% for place in places %}
+
+                <div class="place">
+
+                    <h3>{{ place.name }}</h3>
+
+                    <p><b>Category:</b> {{ place.category or 'Not added' }}</p>
+                    <p><b>Building:</b> {{ place.building or 'Not added' }}</p>
+                    <p><b>Floor:</b> {{ place.floor or 'Not added' }}</p>
+
+                    <a class="edit"
+                       href="{{ url_for('edit_place', place_id=place.id) }}">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_place', place_id=place.id) }}"
+                          style="display:inline;"
+                          onsubmit="return confirm('Delete this location?');">
+
+                        <button type="submit" class="delete">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No locations added yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
