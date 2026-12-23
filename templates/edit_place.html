@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Location - GMU</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #123b68;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, a {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #123b68;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a {
+            background: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='images/gmu-logo.png') }}"
+         class="logo"
+         alt="GMU Logo">
+
+    <h2>Edit Location</h2>
+
+    <form method="POST">
+
+        <label>Location Name</label>
+        <input type="text" name="name"
+               value="{{ place.name }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category"
+               value="{{ place.category or '' }}">
+
+        <label>Building</label>
+        <input type="text" name="building"
+               value="{{ place.building or '' }}">
+
+        <label>Floor</label>
+        <input type="text" name="floor"
+               value="{{ place.floor or '' }}">
+
+        <label>Latitude</label>
+        <input type="text" name="latitude"
+               value="{{ place.latitude or '' }}">
+
+        <label>Longitude</label>
+        <input type="text" name="longitude"
+               value="{{ place.longitude or '' }}">
+
+        <label>Description</label>
+        <textarea name="description"
+                  rows="4">{{ place.description or '' }}</textarea>
+
+        <button type="submit">Update Location</button>
+
+        <a href="{{ url_for('admin') }}">Back</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
